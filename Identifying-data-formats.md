@@ -74,7 +74,7 @@ An encoding is scheme for representing some other data (often in some other form
 
 ### [Base64](https://en.wikipedia.org/wiki/Base64)
 
-This format encodes base 64 numerals by representing each digit as an ASCII character. Usually ends with `==`.
+This format encodes base 64 numerals by representing each digit as a lowercase or uppercase letter, a decimal digit, the symbol `+`, or the symbol `/`. Often ends with `=` or `==`.
 
 ### [Percent-encoding](https://en.wikipedia.org/wiki/Percent-encoding)
 
