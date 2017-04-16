@@ -70,11 +70,11 @@ Hashes are astronomically large numbers used to (usually, uniquely) represent so
 
 An encoding is scheme for representing some other data (often in some other format) using a different format. This becomes necessary when you need to make use of some data with a system that has technical limitations, such as when attempting to type emoji inside of a Web address, or sending a binary file attachment through a text-based messaging system like email. Like hashes, encodings are often defined by public standards and thus have easily-recognizable patterns.
 
-### Base64
+### [Base64](https://en.wikipedia.org/wiki/Base64)
 
 This format encodes base 64 numerals by representing each digit as an ASCII character. Usually ends with `==`.
 
-### Percent-encoding
+### [Percent-encoding](https://en.wikipedia.org/wiki/Percent-encoding)
 
 This format encodes arbitrary byte values by representing each value as a two-character hexadecimal digit prefixed by a percent character (`%`). For example, `%41` is equivalent to `0x41` which, in the context of a Web address (a URL), is equivalent to the character `A`.
 
