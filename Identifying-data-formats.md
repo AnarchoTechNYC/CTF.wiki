@@ -66,6 +66,8 @@ Hashes are astronomically large numbers used to (usually, uniquely) represent so
 | haval224,5 | 56 |
 | haval256,5 | 64 |
 
+See also: [Hash string formats](https://github.com/AnarchoTechNYC/meta/tree/master/train-the-trainers/mr-robots-netflix-n-hack/week-2/strengthening-passwords-to-defend-against-john#hash-string-formats).
+
 ## Encodings
 
 An encoding is scheme for representing some other data (often in some other format) using a different format. This becomes necessary when you need to make use of some data with a system that has technical limitations, such as when attempting to type emoji inside of a Web address, or sending a binary file attachment through a text-based messaging system like email. Like hashes, encodings are often defined by public standards and thus have easily-recognizable patterns.
