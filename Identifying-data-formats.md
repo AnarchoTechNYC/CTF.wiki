@@ -91,4 +91,4 @@ The following is a generalized process for going about identifying what kind of 
 ## Tools
 
 * [`hash-identifier`](http://tools.kali.org/password-attacks/hash-identifier) - Software to identify the different types of hashes used to encrypt data and especially passwords.
-* [`HashTag.py`](https://github.com/SmeegeSec/HashTag) - A python script written to parse and identify password hashes.
+* [`HashTag.py`](https://github.com/SmeegeSec/HashTag) - A python script written to parse and identify password hashes. Also available online at [OnlineHashCrack.com: Hash Identification](https://www.onlinehashcrack.com/hash-identification.php).
