@@ -1,6 +1,6 @@
 > [[Wiki|Home]] ▸ **Identifying data formats**
 
-During regular computer use and especially when playing [[hacking games|InfoSec#ctfs-and-hacking-games]], we encounter text or numbers that are clearly recognizable as "some kind of code" but that are hard to identify. Examples of such "codes" are long strings of letters and numbers such as `5f4dcc3b5aa765d61d8327deb882cf99`, blocks of text with peculiar endings such as `cGFzc3dvcmQ9bXlwYXNzd29yZA==`, or peculiar sequences of characters with similar prefixes such as `#FC346F` or `0x4869`. This page attempts to assist us in the identification of these data formats, providing a shared knowledge base for quickly looking up and making sense of these strings.
+During regular computer use and especially when playing [hacking games](https://github.com/AnarchoTechNYC/meta/wiki/InfoSec#ctfs-and-hacking-games), we encounter text or numbers that are clearly recognizable as "some kind of code" but that are hard to identify. Examples of such "codes" are long strings of letters and numbers such as `5f4dcc3b5aa765d61d8327deb882cf99`, blocks of text with peculiar endings such as `cGFzc3dvcmQ9bXlwYXNzd29yZA==`, or peculiar sequences of characters with similar prefixes such as `#FC346F` or `0x4869`. This page attempts to assist us in the identification of these data formats, providing a shared knowledge base for quickly looking up and making sense of these strings.
 
 1. [Types of data formats](#types-of-data-formats)
     * [Numerals](#numerals)
