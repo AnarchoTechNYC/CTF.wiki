@@ -8,7 +8,7 @@ During regular computer use and especially when playing [[hacking games|InfoSec#
     * [Encodings](#encodings)
         * [Base64](#base64)
         * [Percent-encoding](#percent-encoding)
-1. [How to recognize data formats](#how-to-recognize-data-formats)
+1. [How to recognize a data format](#how-to-recognize-a-data-format)
 1. [Tools](#tools)
 
 # Types of data formats
