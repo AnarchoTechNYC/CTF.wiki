@@ -11,4 +11,4 @@ We are [a semi-private group](https://github.com/AnarchoTechNYC/meta/wiki/CTF-te
 
 # First time here?
 
-* [How to join](https://github.com/AnarchoTechNYC/meta/wiki/CTF-team)
+* [How to join](https://github.com/AnarchoTechNYC/meta/wiki/CTF-team#how-to-join)
