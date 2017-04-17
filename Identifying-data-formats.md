@@ -76,9 +76,27 @@ An encoding is scheme for representing some other data (often in some other form
 
 This format encodes base 64 numerals by representing each digit as a lowercase or uppercase letter, a decimal digit, the symbol `+`, or the symbol `/`. Often ends with `=` or `==`.
 
+For [example](https://explainshell.com/explain?cmd=echo+-n+%27Hello.%27+%7C+base64):
+
+```sh
+$ echo -n 'Hello.' | base64
+SGVsbG8u
+$ echo -n 'Hello, world.' | base64
+SGVsbG8sIHdvcmxkLg==
+```
+
 ### [Percent-encoding](https://en.wikipedia.org/wiki/Percent-encoding)
 
-This format encodes arbitrary byte values by representing each value as a two-character hexadecimal digit prefixed by a percent character (`%`). For example, `%41` is equivalent to `0x41` which, in the context of a Web address (a URL), is equivalent to the character `A`.
+This format encodes arbitrary byte values by representing each value as a two-character hexadecimal digit prefixed by a percent character (`%`). For example, `%41` is equivalent to `0x41` which, in the context of a Web address (a URL), is equivalent to the character `A`, while `%48` is equivalent to `0x48` which, as ASCII-encoded plain text, is equivalent to the character `H`.
+
+For [example](https://explainshell.com/explain?cmd=echo+-n+%27Hello.%27+%7C+while+IFS%3D%27%27+read+-r+-d+%27%27+-n+1+character%3B+do+printf+%27%25%25%2502X%27+%22%27%24character%22%3B+done%3B):
+
+```sh
+$ echo -n 'Hello.' | while IFS='' read -r -d '' -n 1 character; do
+>     printf '%%%02X' "'$character"
+> done
+%48%65%6C%6C%6F%2E
+```
 
 # How to identify a data format
 
