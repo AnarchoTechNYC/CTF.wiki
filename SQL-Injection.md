@@ -3,7 +3,7 @@
 # Cheat Sheets
 
 * [OWASP SQL Injection Prevention Cheat Sheet](https://www.owasp.org/index.php/SQL_Injection_Prevention_Cheat_Sheet)
-* [pentestmonkey SQLi Cheatsheets](http://pentestmonkey.net/cheat-sheet/sql-injection/mysql-sql-injection-cheat-sheet)
+* [pentestmonkey SQLi Cheat Sheets](http://pentestmonkey.net/cheat-sheet/sql-injection/mysql-sql-injection-cheat-sheet)
 
 * * *
 
