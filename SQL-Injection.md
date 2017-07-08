@@ -7,3 +7,7 @@
 * [OWASP SQL Injection Prevention Cheat Sheet](https://www.owasp.org/index.php/SQL_Injection_Prevention_Cheat_Sheet)
 
   Some description. (Todo)
+
+* * *
+
+See also: [🌐 Awesome Tech - SQL Injection](https://awesome-tech.readthedocs.io/sql_injection/).
