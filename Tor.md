@@ -29,16 +29,20 @@ SSH services are typically used to provide remote login to GNU/Linux machines fo
 
 1. Make an SSH connection to the Onion service (using [`torsocks(1)`](https://linux.die.net/man/1/torsocks) to "torify" the `ssh` connection), and note the server's fingerprint:
     ```sh
-    torsocks ssh root@msydqstlz2kzerdg.onion
+    $ torsocks ssh root@msydqstlz2kzerdg.onion
+    The authenticity of host 'msydqstlz2kzerdg.onion (127.42.42.1)' can't be established.
     RSA key fingerprint a7:93:84:a6:97:fa:25:65:77:c9:58:bb:fe:8e:e2:2f
+    Are you sure you want to continue connecting (yes/no)?
     ```
 1. Now make an SSH connection to the clearnet service you suspect of being the same server, and again note the server's fingerprint:
     ```sh
-    ssh root@ahmia.fi
+    $ ssh root@ahmia.fi
+    The authenticity of host 'ahmia.fi (46.19.38.63)' can't be established.
     RSA key fingerprint a7:93:84:a6:97:fa:25:65:77:c9:58:bb:fe:8e:e2:2f
+    Are you sure you want to continue connecting (yes/no)?
     ```
 
-In the above example, the two domain names (`msydqstlz2kzerdg.onion` and `ahmia.fi`) can be reasonably assured to be the same machine because their SSH server is using the same RSA private key.
+In the above example, the two domain names (`msydqstlz2kzerdg.onion` and `ahmia.fi`) can be reasonably assured to be the same machine because their SSH server is using the same RSA private key. The IP address for the clearnet service (`46.19.38.63`) is almost certainly the true IP address of the Onion service.
 
 ## De-anonymizing Tor end users
 
