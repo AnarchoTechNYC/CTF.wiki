@@ -27,12 +27,16 @@ Since the purpose of Tor is to prevent the discovery of a machine's true IP addr
 
 SSH services are typically used to provide remote login to GNU/Linux machines for an `.onion` address. If the same SSH service is offered on a public IP address, as well as through an Onion service, this will lead to uncovering the IP address of Tor’s hidden service. The following represents a demonstration of this deanonymization technique:
 
-```sh
-# torsocks ssh root@msydqstlz2kzerdg.onion
-RSA key fingerprint a7:93:84:a6:97:fa:25:65:77:c9:58:bb:fe:8e:e2:2f
-# ssh root@ahmia.fi
-RSA key fingerprint a7:93:84:a6:97:fa:25:65:77:c9:58:bb:fe:8e:e2:2f
-```
+1. Make an SSH connection to the Onion service (using [`torsocks(1)`](https://linux.die.net/man/1/torsocks) to "torify" the `ssh` connection), and note the server's fingerprint:
+    ```sh
+    torsocks ssh root@msydqstlz2kzerdg.onion
+    RSA key fingerprint a7:93:84:a6:97:fa:25:65:77:c9:58:bb:fe:8e:e2:2f
+    ```
+1. Now make an SSH connection to the clearnet service you suspect of being the same server, and again note the server's fingerprint:
+    ```sh
+    ssh root@ahmia.fi
+    RSA key fingerprint a7:93:84:a6:97:fa:25:65:77:c9:58:bb:fe:8e:e2:2f
+    ```
 
 In the above example, the two domain names (`msydqstlz2kzerdg.onion` and `ahmia.fi`) can be reasonably assured to be the same machine because their SSH server is using the same RSA private key.
 
