@@ -23,7 +23,7 @@ Numerals are symbols or figures that denote a number. Since "number" is an abstr
 
 ## Hashes
 
-Hashes are astronomically large numbers used to (usually, uniquely) represent some other contents. Their representation is often defined by standardized hashing algorithms. For example, the MD5 hashing algorithm specifies that its output should be a 32 character long hexadecimal value. In these contexts, a numeral prefix is rarely used; the MD5 hash value of the word `password` is `5f4dcc3b5aa765d61d8327deb882cf99`.
+Hashes are astronomically large numbers used to (usually, uniquely) represent some other contents. Their representation is often defined by standardized hashing algorithms. For example, the MD5 hashing algorithm specifies that its output should be a 32 character long hexadecimal value. In these contexts, a numeral prefix is rarely used; the MD5 hash value of the word `password` is `5f4dcc3b5aa765d61d8327deb882cf99`, notably lacking a [numeral](#numerals) prefix.
 
 | Hash name | Output length |
 |-|-|
