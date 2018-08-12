@@ -19,7 +19,7 @@ When we say "data format," we mean a representation or contents of a singular da
 
 Numerals are symbols or figures that denote a number. Since "number" is an abstract concept, all concrete uses of this concept (such as in timers or addresses) are instead represented using symbols whose meanings are agreed upon ahead of time. For example, a number represented as `0x12` is "the hexadecimal number denoted by the digits 12, that is, decimal value of eighteen." In this data format, `0x` is not part of the number, but rather a prefix describing the way the number is represented.
 
-* **Hexadecimal**: This format uses the decimal digits and the first six letters of the alphabet to represent hexadecimal numerals.
+* **Hexadecimal**: This format uses the decimal digits and the first six letters of the English alphabet to represent hexadecimal numerals.
 
 ## Hashes
 
