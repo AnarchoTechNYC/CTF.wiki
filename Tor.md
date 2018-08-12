@@ -48,7 +48,7 @@ In the above example, the two domain names (`msydqstlz2kzerdg.onion` and `ahmia.
 
 # Tools
 
-* [OnionScan](https://onionscan.org/) - Tool for investigating the Dark Web by finding operational security issues introduced by Tor hidden service operators.
+See [awesome-tor](https://github.com/meitar/awesome-tor).
 
 ***
 
