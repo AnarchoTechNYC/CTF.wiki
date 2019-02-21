@@ -6,6 +6,7 @@ Tor is often used by red teamers (attackers) to help obscure their true location
 
 1. [De-anonymization attacks](#de-anonymization-attacks)
     1. [De-anonymizing Onion sites](#de-anonymizing-onion-sites)
+        1. [Information disclosure vectors](#information-disclosure-vectors)
         1. [`localhost` bypass attack](#localhost-bypass-attack)
         1. [Clearnet correlation attack](#clearnet-correlation-attack)
     1. [De-anonymizing Tor end users](#de-anonymizing-tor-end-users)
