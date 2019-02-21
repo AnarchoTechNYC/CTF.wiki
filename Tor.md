@@ -16,7 +16,14 @@ Tor is often used by red teamers (attackers) to help obscure their true location
 
 # De-anonymization attacks
 
-Since the purpose of Tor is to prevent the discovery of a machine's true IP address (i.e., network anonymity), an important class of attacks against Tor users is de-anonymization. Generally speaking, Tor users are either end users or server operators. End users are humans using Tor via, for example, the [Tor Browser](https://www.torproject.org/projects/torbrowser.html). Server operators (aka "system administrators" or "sysadmins") are humans who manage the machines to which end users connect using the Tor Browser. For the purposes of discussing attacks on Tor, these machines are known as *Onion sites*.
+Since the purpose of Tor is to prevent the discovery of a machine's true IP address (i.e., network anonymity), an important class of attacks against Tor users is de-anonymization. Generally speaking, Tor users are either end users or server operators. End users are humans using Tor via, for example, the [Tor Browser](https://www.torproject.org/projects/torbrowser.html). Server operators (aka "system administrators" or "sysadmins") are humans who manage the machines to which end users connect using the Tor Browser. For the purposes of discussing attacks on Tor, these machines are known as *Onion services* (formerly "hidden services").
+
+While a common set of techniques can be used to de-anonymize both Onion services and Tor end users, the mechanisms by which these techniques are employed differ between these two use cases. In general, de-anonymization techniques include:
+
+* Information disclosure: when a service or user inadvertently discloses their true network address or other identity in a way that is detectable by an attacker.
+* Correlation vectors: when, through normal operation, a service or user publishes a distinguishing set of characterstics such as Bitcoin addresses, software banners, SSH key fingerprints, or other information across a range of interactions or services.
+
+This section describes various de-anonymization vectors and provides examples of their use.
 
 ## De-anonymizing Onion sites
 
