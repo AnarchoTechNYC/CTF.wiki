@@ -13,6 +13,8 @@ Tor is often used by red teamers (attackers) to help obscure their true location
             1. [Software fingerprinting](#software-fingerprinting)
                 1. [SSH fingerprinting](#ssh-fingerprinting)
     1. [De-anonymizing Tor end users](#de-anonymizing-tor-end-users)
+        1. [Operator errors](#operator-errors)
+            1. [`nmap` over Tor](#nmap-over-tor)
 1. [Tools](#tools)
 
 # De-anonymization attacks
@@ -87,6 +89,30 @@ Internet census databases or search engines such as [Shodan.io](https://shodan.i
 ## De-anonymizing Tor end users
 
 > 🚧 TK-TODO: EXIF metadata in images that a user has posted…
+
+### Operator errors
+
+In certain scenarios, Tor is a difficult tool to use correctly. For example, without the use of a strict isolating proxy (e.g., [Whonix](https://whonix.org/)), applications may still reveal the end user's IP address, contrary to the expections of the user, even when the user believes they have configured their application to use Tor. One oft-cited example is in BitTorrent use, a scenario in which there are many BitTorrent client applications that do not strictly obey proxy settings in many common scenarios. Another is the infamous "DNS leak," in which an application first requests the IP address of a domain name entered by the user over a clearnet connection, and *then* obeys the configured proxy setting for the actual data transfer.
+
+Although perhaps technically less interesting, this class of Tor end user deanonymization is potentially the largest simply because of how many uneducated Tor users use the software incorrectly. This section aims to provide some guidance for how to spot (and stop) these operator errors.
+
+#### `nmap` over Tor
+
+As of this writing, the [popular network security tool `nmap`](https://nmap.org/) does not fully support proxies. In part, this is simply because proxy-supporting features are incomplete. However, a lot of `nmap`'s functionality is incompatible with certain types of proxies, including Tor, by its nature. For example, the `-PE` flag instructs  `nmap` to use ICMP echo requests for its host discovery phase. Since ICMP is not TCP, using a TCP-based proxy such as Tor with this option would never succeed, and all targeted hosts would be reported as down.
+
+In order to use `nmap` over Tor, which only supports the TCP protocol, the following restrictions apply to `nmap` use:
+
+* Any scans must be established using a full TCP handshake; use the `-sT` flag to indicate TCP connect scanning. Other scan techniques (e.g., `-sU`, `-sO`) will not reach the target because they will not be proxied.
+* Host discovery must use a TCP-based "ping" option or it must be disabled entirely; to perform a TCP-based host discovery "ping," use the `-PS` (Ping with TCP SYN) or `-PA` (Ping with TCP ACK) options, optionally specifying a port number (e.g., `-PS443` for a TCP SYN ping aimed at port `443`). Alternatively, skip host discovery entirely by specifying `-Pn`.
+* Name resolution *should* be disabled, or else `nmap` must be instructed to use Tor's configured `DNSPort` for DNS resolution; use the `-n` flag to disable DNS requests, which also means you must supply an IP address (not a domain name) in your `nmap` target hosts list, or use the `--dns-servers` option to specify a custom DNS server (likely `--dns-servers 127.0.0.1`). Note, however, that there is no option to configure which *port* `nmap` should use to contact the DNS server at the given IP, so you may either need to bind Tor's `DNSPort` to port `53` or else set up a port forwarder, e.g., `sudo socat UDP-LISTEN:53,fork UDP:127.0.0.1:5555`, assuming `5555` is where your `DNSPort` is listening. Note that disabling `nmap` name resolution does not impede Onion service lookups, since `.onion` domains do not actually have real IP addresses anyway.
+
+All the above restrictions have serious implications, the upshot of which is that someone who attempts to port scan "anonymously" using Tor (without the use of an isolating proxy or a correctly configured outbound firewall) but who fails to take into account the full and complete behavior of `nmap` given the options they passed can very easily accidentally leak their IP address to the target directly, or to the DNS via DNS requests regarding the target, simply by invoking `nmap` less than perfectly carefully.
+
+A minimal working example of a successful `nmap` TCP port scan for the default ("top 1,000") ports over Tor (in this example, using [`torsocks`](https://trac.torproject.org/projects/tor/wiki/doc/torsocks)) would look something like this:
+
+```sh
+torsocks nmap -Pn -n -sT whatever.onion
+```
 
 # Tools
 
