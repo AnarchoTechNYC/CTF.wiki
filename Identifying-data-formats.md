@@ -8,6 +8,7 @@ During regular computer use and especially when playing [hacking games](https://
     * [Encodings](#encodings)
         * [Base64](#base64)
         * [Percent-encoding](#percent-encoding)
+        * [JSON Web Tokens (JWT)](#json-web-tokens-jwt)
 1. [How to identify a data format](#how-to-identify-a-data-format)
 1. [Tools](#tools)
 
@@ -99,6 +100,19 @@ $ echo -n 'Hello.' | while IFS='' read -r -d '' -n 1 character; do
 > done
 %48%65%6C%6C%6F%2E
 ```
+
+### JSON Web Tokens (JWT)
+
+This encoding is really an encapsulation of several other formats, namely JSON and a variant of Base64 known as Base64URL encoding. JSON Web Tokens or, more correctly, JSON Web Signatures that contain JSON Web Tokens, are used in modern Web applications to cryptographically assert the validity of some claim. Since most JWT's begin with the string `{"typ"` or `{"alg"`, you can potentially detect them by looking for the strings `eyJ0eXAi` or `eyJhbGci`, respectively, in places where JWSs/JWTs are likely to be found, such as the HTTP Authorization request header. This is because:
+
+```sh
+$ echo -n 'eyJ0eXAi' | base64 --decode
+{"typ"
+$ echo -n '{"alg"' | base64
+eyJhbGci
+```
+
+More information about JWT technologies is at [JWT.io](https://jwt.io/).
 
 # How to identify a data format
 
